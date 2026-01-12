@@ -1,0 +1,210 @@
+{% extends 'base.html.twig' %}
+{% block title %}Your Cart - Artisan Shop{% endblock %}
+{% block body %}
+<div class="container-fluid px-4 px-xl-5">
+    <!-- Header Section -->
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <div>
+            <h1 class="fw-bold mb-1" style="font-size: 2.2rem; color: var(--text);">
+                <i class="fas fa-shopping-cart me-3" style="color: var(--primary);"></i>
+                Your Cart
+            </h1>
+            <p class="text-muted mb-0" style="font-size: 1.1rem;">Review your items before checkout</p>
+        </div>
+        <div class="d-flex gap-3 align-items-center">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary px-4 py-2">
+                <i class="fas fa-arrow-left me-2"></i>Continue shopping
+            </a>
+            {% if cart_count > 0 %}
+                <a href="{{ path('app_cart_clear') }}" class="btn btn-outline-danger px-4 py-2">
+                    <i class="fas fa-trash me-2"></i>Clear cart
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if items is empty or cart_count == 0 %}
+        <!-- Empty Cart State -->
+        <div class="text-center py-5 my-5">
+            <div class="mb-4">
+                <i class="fas fa-shopping-cart fa-5x text-muted opacity-50"></i>
+            </div>
+            <h3 class="fw-bold mb-3" style="color: var(--text);">Your cart is empty</h3>
+            <p class="text-muted mb-4" style="font-size: 1.1rem;">No products in cart yet. Start shopping now!</p>
+            <a href="{{ path('app_home') }}" class="btn btn-primary btn-lg px-5 py-2">
+                <i class="fas fa-store me-2"></i>Browse Products
+            </a>
+        </div>
+    {% else %}
+        <!-- Cart Items Table -->
+        <div class="card shadow-lg border-0" style="border-radius: var(--radius); overflow: hidden;">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4 py-4">
+                                    <span class="fw-bold text-uppercase text-muted small">Product</span>
+                                </th>
+                                <th class="text-center py-4" style="width: 140px;">
+                                    <span class="fw-bold text-uppercase text-muted small">Quantity</span>
+                                </th>
+                                <th class="text-end py-4" style="width: 160px;">
+                                    <span class="fw-bold text-uppercase text-muted small">Unit Price</span>
+                                </th>
+                                <th class="text-end py-4" style="width: 160px;">
+                                    <span class="fw-bold text-uppercase text-muted small">Subtotal</span>
+                                </th>
+                                <th class="text-end pe-4 py-4" style="width: 120px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in items %}
+                                {% set p = row.product %}
+                                {% set q = row.quantity %}
+                                <tr class="border-bottom border-light">
+                                    <td class="ps-4 py-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="bg-light rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                                    <i class="fas fa-box text-muted fa-lg"></i>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-semibold mb-1" style="color: var(--text);">{{ p.name }}</h6>
+                                                <small class="text-muted">ID #{{ p.id }} | {{ p.category is defined ? p.category.name : 'General' }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center py-4">
+                                        <div class="d-flex align-items-center justify-content-center gap-2">
+                                            <a href="{{ path('app_cart_remove', {id: p.id}) }}" 
+                                               class="btn btn-sm btn-outline-secondary border-0 p-2 rounded-circle shadow-sm hover-shadow"
+                                               style="width: 38px; height: 38px;">
+                                                <i class="fas fa-minus fa-sm"></i>
+                                            </a>
+                                            <span class="fw-bold fs-5 px-3 py-1 bg-light rounded-pill" style="min-width: 40px;">{{ q }}</span>
+                                            <a href="{{ path('app_cart_add', {id: p.id}) }}" 
+                                               class="btn btn-sm btn-outline-primary border-0 p-2 rounded-circle shadow-sm hover-shadow"
+                                               style="width: 38px; height: 38px;">
+                                                <i class="fas fa-plus fa-sm"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="text-end py-4">
+                                        <span class="fw-semibold fs-5" style="color: var(--text);">${{ p.price|number_format(2, '.', ',') }}</span>
+                                        <br><small class="text-muted">per unit</small>
+                                    </td>
+                                    <td class="text-end py-4">
+                                        <span class="fw-bold fs-4 text-primary" style="color: var(--primary);">
+                                            ${{ (p.price * q)|number_format(2) }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-4 py-4">
+                                        <a href="{{ path('app_cart_remove', {id: p.id}) }}" 
+                                           class="btn btn-sm btn-outline-danger px-3 py-2 rounded-pill hover-shadow">
+                                            <i class="fas fa-trash me-1"></i>Remove
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="row mt-5 justify-content-end">
+            <div class="col-lg-4 col-xl-3">
+                <div class="card shadow-lg border-0 sticky-top" style="top: 20px; border-radius: var(--radius);">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4" style="color: var(--text);">Order Summary</h5>
+                        
+                        <div class="d-flex justify-content-between mb-3 py-2 border-bottom border-light">
+                            <span class="text-muted">Items ({{ cart_count }})</span>
+                            <span class="fw-semibold">{{ items|length }}</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-4 py-2">
+                            <span class="h4 fw-bold mb-0" style="color: var(--text);">Total</span>
+                            <span class="h3 fw-bold mb-0 text-primary" style="color: var(--primary);">
+                                ${{ total|number_format(2) }}
+                            </span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a href="{{ path('app_checkout') }}" class="btn btn-primary btn-lg py-3 fs-5 fw-bold rounded-pill shadow-lg" style="background: var(--primary) !important; border: none;">
+                                <i class="fas fa-lock me-2"></i>
+                                Proceed to Checkout
+                                <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary py-2 rounded-pill">
+                                <i class="fas fa-store me-2"></i>Continue Shopping
+                            </a>
+                        </div>
+
+                        <div class="text-center mt-4 pt-3 border-top border-light">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1 text-success"></i>
+                                Secure checkout | Free shipping over 50€
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+/* Custom hover effects for cart */
+.hover-shadow {
+    transition: all 0.25s ease;
+}
+.hover-shadow:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow) !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--primary-light) !important;
+}
+
+.btn-primary {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    transition: all 0.25s ease;
+}
+.btn-primary:hover {
+    background: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    transform: translateY(-2px);
+}
+
+.sticky-top {
+    position: sticky;
+    top: 100px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+    .card-body table td {
+        padding: 1rem 0.5rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+    h1 {
+        font-size: 1.8rem !important;
+    }
+}
+</style>
+{% endblock %}

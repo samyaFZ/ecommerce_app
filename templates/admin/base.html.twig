@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin{% endblock %} - Artisan Shop</title>
+    <!-- fonts, bootstrap, fontawesome, etc... (copy from earlier) -->
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="bg-dark text-white vh-100 position-fixed" style="width: 260px;">
+        <div class="p-4 border-bottom border-secondary">
+            <h4 class="mb-0 fw-bold">Artisan Admin</h4>
+            <small class="text-white-50">Management Panel</small>
+        </div>
+        <nav class="p-3">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link text-white {% if app.request.attributes.get('_route') starts with 'admin_dashboard' %}active bg-primary bg-opacity-25{% endif %}" href="{{ path('admin_dashboard') }}">
+                        <i class="fas fa-home me-3"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white {% if 'admin_product' in app.request.attributes.get('_route') %}active bg-primary bg-opacity-25{% endif %}" href="{{ path('admin_product_index') }}">
+                        <i class="fas fa-box me-3"></i> Products
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white {% if 'admin_category' in app.request.attributes.get('_route') %}active bg-primary bg-opacity-25{% endif %}" href="{{ path('admin_category_index') }}">
+                        <i class="fas fa-tags me-3"></i> Categories
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <a class="nav-link text-white" href="{{ path('app_home') }}">
+                        <i class="fas fa-external-link-alt me-3"></i> View Shop
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div style="margin-left: 260px; width: calc(100% - 260px);" class="flex-grow-1">
+        <main>
+            {% block body %}{% endblock %}
+        </main>
+    </div>
+</div>
+
+{% block javascripts %}{% endblock %}
+</body>
+</html>

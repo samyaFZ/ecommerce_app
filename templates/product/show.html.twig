@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Artisan Shop{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="product-images">
+                {% if product.imageFilename %}
+                    <img src="{{ asset('uploads/products/' ~ product.imageFilename) }}" class="img-fluid main-image mb-3" alt="{{ product.name }}">
+                    <!-- Additional product images can be added here -->
+                    <div class="row">
+                        <div class="col-4">
+                            <img src="{{ asset('uploads/products/' ~ product.imageFilename) }}" class="img-fluid thumbnail" alt="{{ product.name }} view 1">
+                        </div>
+                        <div class="col-4">
+                            <img src="https://via.placeholder.com/150x150?text=View+2" class="img-fluid thumbnail" alt="{{ product.name }} view 2">
+                        </div>
+                        <div class="col-4">
+                            <img src="https://via.placeholder.com/150x150?text=View+3" class="img-fluid thumbnail" alt="{{ product.name }} view 3">
+                        </div>
+                    </div>
+                {% else %}
+                    {# Default fallback images — now authentic Moroccan crafts #}
+                    {% set imageUrl = 'https://i.etsystatic.com/28953848/r/il/8fbbfc/4283087779/il_fullxfull.4283087779_fp7i.jpg' %} {# Moroccan painted tagine #}
+
+                    {% if 'Necklace' in product.name or 'Earrings' in product.name or 'Bracelet' in product.name or 'Jewelry' in product.name %}
+                        {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2018/08/moroccan-jewelry.jpg' %} {# Traditional Moroccan silver/Berber jewelry #}
+                    {% elseif 'Wood' in product.name or 'Oak' in product.name or 'Box' in product.name or 'Bowl' in product.name or 'Cutting Board' in product.name or 'Coasters' in product.name %}
+                        {% set imageUrl = 'https://www.e-mosaik.com/cdn/shop/files/0_Antique_Moroccan_large_handcrafted_table_box_inlaid_with_bone-2_2000x.jpg?v=1700049568' %} {# Inlaid Moroccan wooden box #}
+                    {% elseif 'Scarf' in product.name or 'Table Runner' in product.name or 'Rug' in product.name or 'Kilim' in product.name or 'Carpet' in product.name %}
+                        {% set imageUrl = 'https://i.etsystatic.com/16995815/r/il/022d8f/4853377889/il_fullxfull.4853377889_e84r.jpg' %} {# Beautiful Moroccan handmade kilim rug #}
+                    {% elseif 'Ceramic' in product.name or 'Vase' in product.name or 'Mug' in product.name or 'Tagine' in product.name or 'Pottery' in product.name %}
+                        {% set imageUrl = 'https://m.media-amazon.com/images/I/61yCuA9vIzL._AC_UF894,1000_QL80_.jpg' %} {# Classic Moroccan ceramic tagine #}
+                    {% elseif 'Leather' in product.name or 'Wallet' in product.name or 'Belt' in product.name or 'Babouche' in product.name or 'Slippers' in product.name %}
+                        {% set imageUrl = 'https://i.etsystatic.com/22235962/r/il/41a537/7433463993/il_fullxfull.7433463993_fmvf.jpg' %} {# Colorful Moroccan leather babouches #}
+                    {% elseif 'Brass' in product.name or 'Metal' in product.name or 'Lantern' in product.name %}
+                        {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2022/10/moroccan-lighting-1100x887.jpg' %} {# Traditional Moroccan brass lantern #}
+                    {% elseif 'Soap' in product.name or 'Argan' in product.name or 'Candle' in product.name %}
+                        {% set imageUrl = 'https://arganoilsoap.com/wp-content/uploads/2021/03/IMG_4835-1-1200x800.jpg?6bfec1&6bfec1' %} {# Handmade Moroccan argan oil soap #}
+                    {% endif %}
+
+                    <img src="{{ imageUrl }}" class="img-fluid main-image mb-3" alt="{{ product.name }} - Moroccan Handcrafted">
+                    <div class="row">
+                        <div class="col-4">
+                            <img src="{{ imageUrl }}" class="img-fluid thumbnail" alt="{{ product.name }} view 1">
+                        </div>
+                        <div class="col-4">
+                            <img src="https://via.placeholder.com/150x150?text=View+2" class="img-fluid thumbnail" alt="{{ product.name }} view 2">
+                        </div>
+                        <div class="col-4">
+                            <img src="https://via.placeholder.com/150x150?text=View+3" class="img-fluid thumbnail" alt="{{ product.name }} view 3">
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h1>{{ product.name }}</h1>
+            <p class="lead">{{ product.description }}</p>
+            <h3 class="text-primary">${{ product.price }}</h3>
+            {% if product.stock > 0 %}
+                <p class="text-success">In Stock ({{ product.stock }} available)</p>
+                <a href="{{ path('app_cart_add', {'id': product.id}) }}" class="btn btn-success btn-lg">Add to Cart</a>
+            {% else %}
+                <p class="text-danger">Out of Stock</p>
+                <button class="btn btn-secondary btn-lg" disabled>Add to Cart</button>
+            {% endif %}
+            <a href="{{ path('app_home') }}" class="btn btn-outline-primary btn-lg ms-2">Back to Products</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

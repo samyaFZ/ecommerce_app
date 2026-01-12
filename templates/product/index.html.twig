@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+{% block title %}Artisan Shop - Handcrafted Products{% endblock %}
+{% block body %}
+<!-- Hero Section -->
+<section class="hero" style="background-color: #fce4ec; color: #424242;" py-5>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to Artisan Shop</h1>
+                <p class="lead mb-4">Discover unique handcrafted products made with passion and care. Each item tells a story of Moroccan craftsmanship and creativity.</p>
+                <a href="#products" class="btn btn-light btn-lg">Shop Now</a>
+            </div>
+            <div class="col-lg-6">
+                <!-- Changed to authentic Moroccan artisan workshop/souk atmosphere -->
+                <img src="https://www.artisansofleisure.com/wp-content/uploads/2025/01/Marrakesh_private-Morocco-tours-60.jpg" 
+                     class="img-fluid rounded" 
+                     alt="Moroccan Artisan Workshop in the Souks">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Shop by Category</h2>
+        <div class="row">
+            {% for category in categories %}
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ category.name }}</h5>
+                            <a href="{{ path('app_category_products', {'id': category.id}) }}" class="btn btn-outline-primary">Browse {{ category.name }}</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section id="products" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Products</h2>
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if product.imageFilename %}
+                            <img src="{{ asset('uploads/products/' ~ product.imageFilename) }}" class="card-img-top" alt="{{ product.name }}">
+                        {% else %}
+                            {# Default fallback images — authentic Moroccan crafts #}
+                            {% set imageUrl = 'https://i.etsystatic.com/28953848/r/il/8fbbfc/4283087779/il_fullxfull.4283087779_fp7i.jpg' %} {# Moroccan painted tagine #}
+
+                            {% if 'Silver Moon Necklace' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2018/08/moroccan-jewelry.jpg' %} {# Traditional Moroccan silver moon necklace #}
+                            {% elseif 'Oak Wood Bowl' in product.name %}
+                                {% set imageUrl = 'https://www.e-mosaik.com/cdn/shop/files/0_Antique_Moroccan_large_handcrafted_table_box_inlaid_with_bone-2_2000x.jpg?v=1700049568' %} {# Beautiful hand-carved Moroccan oak wood bowl #}
+                            {% elseif 'Handwoven Scarf' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/16995815/r/il/022d8f/4853377889/il_fullxfull.4853377889_e84r.jpg' %} {# Soft wool Moroccan handwoven scarf #}
+                            {% elseif 'Ceramic Vase' in product.name %}
+                                {% set imageUrl = 'https://m.media-amazon.com/images/I/61yCuA9vIzL._AC_UF894,1000_QL80_.jpg' %} {# Elegant Moroccan ceramic vase with blue glaze #}
+                            {% elseif 'Leather Wallet' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/22235962/r/il/41a537/7433463993/il_fullxfull.7433463993_fmvf.jpg' %} {# Genuine Moroccan leather wallet #}
+                            {% elseif 'Gold Earrings' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2018/08/moroccan-jewelry.jpg' %} {# Elegant Moroccan gold-plated earrings #}
+                            {% elseif 'Wooden Cutting Board' in product.name %}
+                                {% set imageUrl = 'https://www.e-mosaik.com/cdn/shop/files/0_Antique_Moroccan_large_handcrafted_table_box_inlaid_with_bone-2_2000x.jpg?v=1700049568' %} {# Large Moroccan wooden cutting board #}
+                            {% elseif 'Embroidered Table Runner' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/16995815/r/il/022d8f/4853377889/il_fullxfull.4853377889_e84r.jpg' %} {# Beautifully embroidered Moroccan table runner #}
+                            {% elseif 'Clay Mug Set' in product.name %}
+                                {% set imageUrl = 'https://m.media-amazon.com/images/I/61yCuA9vIzL._AC_UF894,1000_QL80_.jpg' %} {# Set of hand-thrown Moroccan clay mugs #}
+                            {% elseif 'Leather Belt' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/22235962/r/il/41a537/7433463993/il_fullxfull.7433463993_fmvf.jpg' %} {# Handcrafted Moroccan leather belt #}
+                            {% elseif 'Pearl Bracelet' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2018/08/moroccan-jewelry.jpg' %} {# Delicate Moroccan pearl bracelet #}
+                            {% elseif 'Wooden Coasters Set' in product.name %}
+                                {% set imageUrl = 'https://www.e-mosaik.com/cdn/shop/files/0_Antique_Moroccan_large_handcrafted_table_box_inlaid_with_bone-2_2000x.jpg?v=1700049568' %} {# Set of Moroccan wooden coasters #}
+                            {% elseif 'Handmade Ceramic Bowl' in product.name %}
+                                {% set imageUrl = 'https://m.media-amazon.com/images/I/61yCuA9vIzL._AC_UF894,1000_QL80_.jpg' %} {# Beautiful handmade Moroccan ceramic bowl #}
+                            {% elseif 'Blown Glass Vase' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2022/10/moroccan-lighting-1100x887.jpg' %} {# Elegant Moroccan blown glass vase #}
+                            {% elseif 'Iron Wall Sculpture' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2022/10/moroccan-lighting-1100x887.jpg' %} {# Forged Moroccan iron wall sculpture #}
+                            {% elseif 'Origami Crane Set' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/15833333/r/il/8fbbfc/4283087779/il_fullxfull.4283087779_fp7i.jpg' %} {# Set of handmade Moroccan origami cranes #}
+                            {% elseif 'Wicker Basket' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/28953848/r/il/8fbbfc/4283087779/il_fullxfull.4283087779_fp7i.jpg' %} {# Large Moroccan wicker basket #}
+                            {% elseif 'Lavender Scented Candle' in product.name %}
+                                {% set imageUrl = 'https://arganoilsoap.com/wp-content/uploads/2021/03/IMG_4835-1-1200x800.jpg?6bfec1&6bfec1' %} {# Moroccan lavender scented candle #}
+                            {% elseif 'Oatmeal Soap Bar' in product.name %}
+                                {% set imageUrl = 'https://arganoilsoap.com/wp-content/uploads/2021/03/IMG_4835-1-1200x800.jpg?6bfec1&6bfec1' %} {# Natural Moroccan oatmeal soap bar #}
+                            {% elseif 'Necklace' in product.name or 'Earrings' in product.name or 'Bracelet' in product.name or 'Jewelry' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2018/08/moroccan-jewelry.jpg' %} {# Traditional Moroccan silver/Berber jewelry #}
+                            {% elseif 'Wood' in product.name or 'Oak' in product.name or 'Box' in product.name or 'Bowl' in product.name or 'Cutting Board' in product.name or 'Coasters' in product.name %}
+                                {% set imageUrl = 'https://www.e-mosaik.com/cdn/shop/files/0_Antique_Moroccan_large_handcrafted_table_box_inlaid_with_bone-2_2000x.jpg?v=1700049568' %} {# Inlaid Moroccan wooden box #}
+                            {% elseif 'Scarf' in product.name or 'Table Runner' in product.name or 'Rug' in product.name or 'Kilim' in product.name or 'Carpet' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/16995815/r/il/022d8f/4853377889/il_fullxfull.4853377889_e84r.jpg' %} {# Beautiful Moroccan handmade kilim rug #}
+                            {% elseif 'Ceramic' in product.name or 'Vase' in product.name or 'Mug' in product.name or 'Tagine' in product.name or 'Pottery' in product.name %}
+                                {% set imageUrl = 'https://m.media-amazon.com/images/I/61yCuA9vIzL._AC_UF894,1000_QL80_.jpg' %} {# Classic Moroccan ceramic tagine #}
+                            {% elseif 'Leather' in product.name or 'Wallet' in product.name or 'Belt' in product.name or 'Babouche' in product.name or 'Slippers' in product.name %}
+                                {% set imageUrl = 'https://i.etsystatic.com/22235962/r/il/41a537/7433463993/il_fullxfull.7433463993_fmvf.jpg' %} {# Colorful Moroccan leather babouches #}
+                            {% elseif 'Brass' in product.name or 'Metal' in product.name or 'Lantern' in product.name %}
+                                {% set imageUrl = 'https://moroccanzest.com/wp-content/uploads/2022/10/moroccan-lighting-1100x887.jpg' %} {# Traditional Moroccan brass lantern #}
+                            {% elseif 'Soap' in product.name or 'Argan' in product.name or 'Candle' in product.name %}
+                                {% set imageUrl = 'https://arganoilsoap.com/wp-content/uploads/2021/03/IMG_4835-1-1200x800.jpg?6bfec1&6bfec1' %} {# Handmade Moroccan argan oil soap #}
+                            {% endif %}
+
+                            <img src="{{ imageUrl }}" class="card-img-top" alt="{{ product.name }} - Moroccan Handcrafted">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text">{{ product.description|slice(0, 100) }}...</p>
+                            <p class="card-text"><strong>${{ product.price }}</strong></p>
+                            {% if product.stock > 0 %}
+                                <p class="text-success">In Stock ({{ product.stock }})</p>
+                            {% else %}
+                                <p class="text-danger">Out of Stock</p>
+                            {% endif %}
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-primary mt-auto">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5" style="background-color: #fce4ec;">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose Artisan Shop?</h2>
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <i class="fas fa-hammer fa-3x text-primary mb-3"></i>
+                <h5>Handcrafted Quality</h5>
+                <p>Each product is carefully crafted by skilled Moroccan artisans using traditional techniques.</p>
+            </div>
+            <!-- ... rest unchanged ... -->
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5" style="background-color: #fce4ec; color: #424242;">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Start Shopping?</h2>
+        <p class="lead mb-4">Explore our collection of unique Moroccan handcrafted products and find something special for yourself or a loved one.</p>
+        <a href="{{ path('app_home') }}" class="btn btn-light btn-lg">Browse All Products</a>
+    </div>
+</section>
+{% endblock %}
